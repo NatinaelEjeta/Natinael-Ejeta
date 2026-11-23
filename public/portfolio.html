@@ -565,29 +565,6 @@ footer{position:relative;margin-top:auto;z-index:3;padding:50px 20px 30px;border
   </div>
 </section>
 
-<!-- ============ FAMILY ============ -->
-<section id="family">
-  <div class="container">
-    <div class="section-eyebrow">Family Tree</div>
-    <h2 class="section-title">Roots that <span class="gold">hold me up.</span></h2>
-    <p class="section-sub">Two generations, one golden tree. Branches grow as you scroll — hover or tap a medallion to focus.</p>
-    <div class="tree-wrap" id="treeWrap">
-      <canvas id="leavesCanvas"></canvas>
-      <svg class="tree-svg" id="treeSvg" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="goldgrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f4e4a6"/>
-            <stop offset="50%" stop-color="#d4af37"/>
-            <stop offset="100%" stop-color="#9c7c2a"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      <div class="tree" id="tree"></div>
-    </div>
-    <p class="tree-note">Silhouettes shown by default. Unlock the Private Gallery to reveal real family photos.</p>
-  </div>
-</section>
-
 <!-- ============ SKILLS ============ -->
 <section id="skills">
   <div class="container">
@@ -630,6 +607,29 @@ footer{position:relative;margin-top:auto;z-index:3;padding:50px 20px 30px;border
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ FAMILY ============ -->
+<section id="family">
+  <div class="container">
+    <div class="section-eyebrow">Family Tree</div>
+    <h2 class="section-title">Roots that <span class="gold">hold me up.</span></h2>
+    <p class="section-sub">Two generations, one golden tree. Branches grow as you scroll — hover or tap a medallion to focus.</p>
+    <div class="tree-wrap" id="treeWrap">
+      <canvas id="leavesCanvas"></canvas>
+      <svg class="tree-svg" id="treeSvg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldgrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4e4a6"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#9c7c2a"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="tree" id="tree"></div>
+    </div>
+    <p class="tree-note">Silhouettes shown by default. Unlock the Private Gallery to reveal real family photos.</p>
   </div>
 </section>
 
@@ -923,7 +923,7 @@ function bindScrollLinks(){
 /* ===================== SCROLL PROGRESS + ACTIVE NAV ===================== */
 function initScrollUI(){
   const prog=$('#scrollProgress'), nav=$('#navbar'), navLinks=$$('.nav-link');
-  const sections=['#home','#about','#journey','#family','#skills','#portfolio','#gallery','#contact'].map(s=>$(s)).filter(Boolean);
+  const sections=['#home','#about','#journey','#skills','#portfolio','#gallery','#family','#contact'].map(s=>$(s)).filter(Boolean);
   function onScroll(){
     const st=window.scrollY||document.documentElement.scrollTop;
     const h=document.documentElement.scrollHeight-innerHeight;
@@ -1538,21 +1538,21 @@ function init3D(){
   journeyGroup=buildJourney3D(goldMat);journeyGroup.position.set(0,0,-180);scene.add(journeyGroup);
 
   // ---- FAMILY: constellation ----
-  familyConst=buildFamilyConstellation(goldMat);familyConst.position.set(0,0,-240);scene.add(familyConst);
+  familyConst=buildFamilyConstellation(goldMat);familyConst.position.set(0,0,-420);scene.add(familyConst);
 
   // ---- SKILLS: orbiting shapes ----
-  skillsGroup=buildSkillsOrbs(goldMat);skillsGroup.position.set(0,0,-300);scene.add(skillsGroup);
+  skillsGroup=buildSkillsOrbs(goldMat);skillsGroup.position.set(0,0,-240);scene.add(skillsGroup);
 
   // ---- PORTFOLIO: tunnel ----
-  portfolioTunnel=buildTunnel(goldMat);portfolioTunnel.position.set(0,0,-360);scene.add(portfolioTunnel);
+  portfolioTunnel=buildTunnel(goldMat);portfolioTunnel.position.set(0,0,-300);scene.add(portfolioTunnel);
 
   // ---- GALLERY: lock ----
-  galleryLock=buildLock3D(goldMat);galleryLock.position.set(0,0,-420);scene.add(galleryLock);
+  galleryLock=buildLock3D(goldMat);galleryLock.position.set(0,0,-360);scene.add(galleryLock);
 
   // ---- CONTACT: orb ----
   contactOrb=buildContactOrb(goldMat);contactOrb.position.set(0,0,-480);scene.add(contactOrb);
 
-  worldGroups=[bibleGroup,particleName,aboutPoints,journeyGroup,familyConst,skillsGroup,portfolioTunnel,galleryLock,contactOrb];
+  worldGroups=[bibleGroup,particleName,aboutPoints,journeyGroup,skillsGroup,portfolioTunnel,galleryLock,familyConst,contactOrb];
 
   // mouse
   addEventListener('mousemove',e=>{mouseTarget.x=(e.clientX/innerWidth)*2-1;mouseTarget.y=-(e.clientY/innerHeight)*2+1;});
@@ -1752,7 +1752,7 @@ function animate3D(){
   // SECTION-AWARE camera: stay locked to the active section's station and
   // only transition to the next station in the last 20% of the section. This
   // keeps each 3D object framed while you are inside its section.
-  if(!secEls){secEls=['hero','home','about','journey','family','skills','portfolio','gallery','contact'].map(id=>document.getElementById(id)).filter(Boolean);}
+  if(!secEls){secEls=['hero','home','about','journey','skills','portfolio','gallery','family','contact'].map(id=>document.getElementById(id)).filter(Boolean);}
   // active section = the one at the TOP of the viewport (scrollY), so the camera
   // stays locked to the current section instead of flipping early.
   let ai=0;
