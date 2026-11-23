@@ -435,6 +435,20 @@ footer{position:relative;margin-top:auto;z-index:3;padding:50px 20px 30px;border
 .lb-tools button{width:40px;height:40px;font-size:18px}
 .lb-tools .lb-save{width:auto;border-radius:20px;padding:0 16px;font-size:14px}
 #lbAng{width:100%;text-align:center;opacity:.8}</style>
+<style id="portfolio-upgrade">
+.hero-proof{font-family:var(--ff-body);color:var(--muted);font-size:clamp(13px,1.6vw,16px);letter-spacing:.06em;margin-top:4px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.hero-live{font-family:var(--ff-body);font-size:13px;color:var(--muted)}
+.hero-live a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.4)}
+.hero-live a:hover{color:var(--ivory)}
+.pf-sum{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 10px}
+.pf-stack{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pf-chip{font-family:var(--ff-body);font-size:11px;letter-spacing:.08em;padding:4px 10px;border:1px solid rgba(212,175,55,.35);border-radius:999px;color:var(--gold)}
+.pf-more{margin:0 0 14px}
+.pf-more summary{cursor:pointer;color:var(--gold);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.pf-more[open] summary{margin-bottom:8px}
+@media (max-height:820px){#hero{padding-top:90px}.hero-photo-wrap{height:clamp(170px,26vh,280px)}}
+</style>
 </head>
 <body class="no-cursor">
 
@@ -496,6 +510,13 @@ footer{position:relative;margin-top:auto;z-index:3;padding:50px 20px 30px;border
     <h1 class="hero-name" id="heroName"></h1>
     <p class="hero-title">Full-Stack Developer · Next.js · TypeScript · PostgreSQL</p>
     <p class="hero-loc">Addis Ababa, Ethiopia</p>
+<p class="hero-proof">3 full-stack apps, deployed live, source on GitHub</p>
+<div class="hero-cta">
+<a class="btn btn-gold" href="#portfolio" data-scroll="#portfolio">View Projects</a>
+<a class="btn btn-ghost" href="https://github.com/NatinaelEjeta" target="_blank" rel="noopener">GitHub</a>
+<a class="btn btn-ghost" href="https://natinaelejetaresume.vercel.app/" target="_blank" rel="noopener">View Resume</a>
+</div>
+<p class="hero-live">Live demos: <a href="https://clinic-booking-system-kappa.vercel.app" target="_blank" rel="noopener">Clinic Booking</a> &middot; <a href="https://school-management-system-sigma-five.vercel.app" target="_blank" rel="noopener">School Management</a> &middot; <a href="https://ethiobetting.vercel.app/" target="_blank" rel="noopener">EthioBetting</a></p>
   </div>
   <div class="scroll-ind"><span class="mouse"></span>Scroll to explore</div>
 </section>
@@ -855,7 +876,7 @@ function initDust(){
 
 /* ===================== NAV + SOCIAL INJECTION ===================== */
 function buildNav(){
-  const links=[['Home','#home'],['About','#about'],['Journey','#journey'],['Family','#family'],['Skills','#skills'],['Portfolio','#portfolio'],['Gallery','#gallery'],['Contact','#contact']];
+  const links=[['Home','#home'],['About','#about'],['Projects','#portfolio'],['Skills','#skills'],['Journey','#journey'],['Gallery','#gallery'],['Contact','#contact'],['Family','#family']];
   $('#navLinks').innerHTML = links.map(([l,h])=>`<a class="nav-link" data-scroll="${h}">${l}</a>`).join('');
   $('#mobileOverlay').innerHTML = links.map(([l,h])=>`<a data-scroll="${h}">${l}</a>`).join('') + `<span class="m-sub">${CONFIG.location}</span>`;
 }
@@ -1326,6 +1347,16 @@ function buildPortfolio(){
       ]
     }
   ];
+  const STACKS = [
+    ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Vitest'],
+    ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Zod', 'Recharts'],
+    ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL']
+  ];
+  const SUMMARIES = [
+    'Clinic booking with live slot availability, double-booking protection and unit tests.',
+    'School management for admins, teachers and students: attendance, grades and PDF report cards.',
+    'Sports betting web app with live odds in ETB, a bet slip, a wallet and admin-reviewed payouts.'
+  ];
   CONFIG.projects = PROJECTS;
   // two-digit project numbers (01, 02, 03 …) so the label works for any count
   const num=i=>String(i+1).padStart(2,'0');
@@ -1335,7 +1366,9 @@ function buildPortfolio(){
       <div class="pf-body">
         <div class="pf-num">PROJECT ${num(i)}</div>
         <h3 class="pf-title">${p.title}</h3>
-        <ul class="pf-points">${p.points.map(pt=>`<li>${pt}</li>`).join('')}</ul>
+        <p class="pf-sum">${SUMMARIES[i]||''}</p>
+        <div class="pf-stack">${(STACKS[i]||[]).map(s=>`<span class="pf-chip">${s}</span>`).join('')}</div>
+        <details class="pf-more"><summary>Key features</summary><ul class="pf-points">${p.points.map(pt=>`<li>${pt}</li>`).join('')}</ul></details>
         <div class="pf-links">
           <a href="${p.live}" target="_blank" rel="noopener">${ICONS.external}Live Demo</a>
           <a href="${p.code}" target="_blank" rel="noopener">${ICONS.github}View Code</a>
