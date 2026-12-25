@@ -1,5 +1,5 @@
 (function(){
-var OFF=10, KEY='yd-cart';
+var OFF=0, KEY='yd-cart';
 var css=`
 .hero-name{background:linear-gradient(90deg,#0f9d8a,#7c5cff,#e0a100,#0f9d8a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:ydFlow 8s linear infinite,ydRise .9s ease both}
 @keyframes ydFlow{to{background-position:300% 0}}
@@ -82,7 +82,7 @@ $('#ydForm').addEventListener('submit',function(e){
     packages:cart.join(', '),promo:code,total_usd:total('usd'),total_etb:total('etb')})})
   .then(function(r){return r.json()}).then(function(d){
     if(!d.success)throw 0;
-    msg.textContent='Deal request sent with code '+code+'. We will contact you with the final price and payment details.';
+    msg.textContent='Deal request sent. We will contact you with the final price and payment details.';
     cart=[];code='YD'+OFF+'-'+Math.random().toString(36).slice(2,7).toUpperCase();save();f.reset();draw();
   }).catch(function(){msg.textContent='Could not send. Please email nejeta9@gmail.com.'})
   .then(function(){btn.disabled=false});
