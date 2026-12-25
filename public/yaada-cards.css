@@ -10,3 +10,5 @@
 #process .step h3,#process .step p{color:#1b2033}
 #process .step .n{background:linear-gradient(135deg,#0f9d8a,#6a4cf0);color:#fff}
 #about .portrait img{border-radius:24px;box-shadow:14px 14px 0 #0f9d8a33}
+#process .step{padding-top:92px!important}
+#services,#work,#process,#about,#contact{scroll-margin-top:100px}
