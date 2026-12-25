@@ -902,7 +902,7 @@ function initDust(){
 
 /* ===================== NAV + SOCIAL INJECTION ===================== */
 function buildNav(){
-  const links=[['Home','#home'],['About','#about'],['Projects','#portfolio'],['Skills','#skills'],['Journey','#journey'],['Gallery','#gallery'],['Contact','#contact'],['Family','#family']];
+  const links=[['Home','#home'],['About','#about'],['Projects','#portfolio'],['Skills','#skills'],['Journey','#journey'],['Gallery','#gallery'],['Services','#yaada-digital'],['Contact','#contact'],['Family','#family']];
   $('#navLinks').innerHTML = links.map(([l,h])=>`<a class="nav-link" data-scroll="${h}">${l}</a>`).join('');
   $('#mobileOverlay').innerHTML = links.map(([l,h])=>`<a data-scroll="${h}">${l}</a>`).join('') + `<span class="m-sub">${CONFIG.location}</span>`;
 }
@@ -949,7 +949,7 @@ function bindScrollLinks(){
 /* ===================== SCROLL PROGRESS + ACTIVE NAV ===================== */
 function initScrollUI(){
   const prog=$('#scrollProgress'), nav=$('#navbar'), navLinks=$$('.nav-link');
-  const sections=['#home','#about','#journey','#skills','#portfolio','#gallery','#family','#contact'].map(s=>$(s)).filter(Boolean);
+  const sections=['#home','#about','#journey','#skills','#portfolio','#gallery','#family','#yaada-digital','#contact'].map(s=>$(s)).filter(Boolean);
   function onScroll(){
     const st=window.scrollY||document.documentElement.scrollTop;
     const h=document.documentElement.scrollHeight-innerHeight;
