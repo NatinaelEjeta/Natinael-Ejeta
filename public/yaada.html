@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Yaada Digital &mdash; From idea to live website and app" />
 <meta name="twitter:description" content="Professional websites for people and organizations, with an admin page you can run yourself." />
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF5B14'/%3E%3Cpath d='M18 18l14 18 14-18M32 36v14' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B45E0'/%3E%3Cpath d='M18 18l14 18 14-18M32 36v14' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,9 +33,9 @@
   --ink:#14161C;
   --ink-2:#4A4F5C;
   --line:#E1E4EA;
-  --orange:#FF5B14;
-  --orange-deep:#C93F00;
-  --orange-soft:#FFE8DC;
+  --orange:#5B45E0;
+  --orange-deep:#0B7566;
+  --orange-soft:#E6F4F1;
   --ff-head:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;
   --ff-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --maxw:1120px;
@@ -206,7 +206,7 @@ footer a:hover{border-bottom-color:var(--orange)}
 <header class="nav" id="nav">
   <div class="container nav-in">
     <a class="logo" href="#home" aria-label="Yaada Digital home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#FF5B14"/><path d="M18 18l14 18 14-18M32 36v14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#5B45E0"/><path d="M18 18l14 18 14-18M32 36v14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Yaada Digital
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
@@ -245,7 +245,7 @@ footer a:hover{border-bottom-color:var(--orange)}
     <div class="hero-art" id="heroArt" aria-hidden="true">
       <canvas id="heroCanvas"></canvas>
       <div class="hero-fallback">
-        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#14161C" stroke-opacity=".3" stroke-width="2"/><circle cx="100" cy="100" r="28" fill="#FF5B14"/><rect x="30" y="52" width="22" height="22" fill="#14161C"/><rect x="148" y="70" width="18" height="18" fill="#FF5B14"/><rect x="120" y="150" width="22" height="22" fill="#C9CED8"/><rect x="52" y="140" width="16" height="16" fill="#14161C"/></svg>
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#14161C" stroke-opacity=".3" stroke-width="2"/><circle cx="100" cy="100" r="28" fill="#5B45E0"/><rect x="30" y="52" width="22" height="22" fill="#14161C"/><rect x="148" y="70" width="18" height="18" fill="#5B45E0"/><rect x="120" y="150" width="22" height="22" fill="#C9CED8"/><rect x="52" y="140" width="16" height="16" fill="#14161C"/></svg>
       </div>
     </div>
   </div>
@@ -486,11 +486,11 @@ footer a:hover{border-bottom-color:var(--orange)}
     group.add(frame);
 
     /* the idea: one orange core */
-    var core=new T.Mesh(new T.SphereGeometry(.55,32,32),new T.MeshStandardMaterial({color:0xFF5B14,roughness:.35,metalness:.05}));
+    var core=new T.Mesh(new T.SphereGeometry(.55,32,32),new T.MeshStandardMaterial({color:0x5B45E0,roughness:.35,metalness:.05}));
     group.add(core);
 
     /* ring that tilts around the build */
-    var ring=new T.Mesh(new T.TorusGeometry(2.45,.012,8,120),new T.MeshBasicMaterial({color:0xFF5B14}));
+    var ring=new T.Mesh(new T.TorusGeometry(2.45,.012,8,120),new T.MeshBasicMaterial({color:0x5B45E0}));
     ring.rotation.x=Math.PI/2.6;group.add(ring);
 
     /* 12 blocks: one for each corner of the frame */
@@ -499,7 +499,7 @@ footer a:hover{border-bottom-color:var(--orange)}
       var x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i), k=x.toFixed(3)+','+y.toFixed(3)+','+z.toFixed(3);
       if(!seen[k]){seen[k]=1;targets.push(new T.Vector3(x,y,z))}
     }
-    var colors=[0xFF5B14,0x14161C,0xC9CED8,0xFF5B14,0x14161C,0xC9CED8];
+    var colors=[0x5B45E0,0x14161C,0xC9CED8,0x5B45E0,0x14161C,0xC9CED8];
     var blocks=targets.map(function(t,idx){
       var s=.26+(idx%3)*.06;
       var m=new T.Mesh(new T.BoxGeometry(s,s,s),new T.MeshStandardMaterial({color:colors[idx%colors.length],roughness:.5}));
