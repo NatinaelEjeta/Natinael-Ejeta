@@ -37,3 +37,9 @@ dialog:not(#ydCart) button[type=submit]{width:100%;margin-top:8px}
 
 #partners .container a.btn.btn[href="#register"]{display:none!important}
 #ydCart .yd-code{display:none}
+
+#navLinks a{white-space:nowrap}
+#navLinks a[href="#share"]{display:none!important}
+#navLinks select{height:36px;align-self:center;padding:0 8px;border:1px solid #cfd3df;border-radius:18px;background:#fff;font:inherit;font-size:14px}
+#nav a[href="#home"]{white-space:nowrap}
+@media(min-width:961px){#navLinks{gap:18px!important;font-size:14px}#navLinks a{font-size:14px}#nav .btn{white-space:nowrap}}
