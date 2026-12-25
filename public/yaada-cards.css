@@ -30,3 +30,5 @@ dialog:not(#ydCart) h3{margin:0 0 14px;font-size:1.5rem}
 dialog:not(#ydCart) button[type=submit]{width:100%;margin-top:8px}
 
 #hireBtn{padding:10px 16px!important;font-size:14px}
+
+#partners a[href*="t.me"],#partners a[href^="mailto:"]{display:none!important}
