@@ -12,3 +12,21 @@
 #about .portrait img{border-radius:24px;box-shadow:14px 14px 0 #0f9d8a33}
 #process .step{padding-top:92px!important}
 #services,#work,#process,#about,#contact{scroll-margin-top:100px}
+
+/* vacancy */
+#partners{padding:72px 0!important;text-align:center}
+#partners h2{font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.2;max-width:none;margin:0 auto 14px}
+#partners .container>p{max-width:720px;margin:0 auto}
+#partners ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;list-style:none;padding:0;margin:32px 0;line-height:1.6!important}
+#partners li{background:#ffffff1f;border:1px solid #ffffff40;border-radius:16px;padding:20px}
+#partners .container>p:has(a){max-width:none;justify-content:center;margin-bottom:16px}
+#partners .container>a.btn{display:inline-block;background:#e0a100!important;color:#14161c!important}
+
+/* register window */
+dialog:not(#ydCart){position:fixed;inset:0;margin:auto!important;height:fit-content;max-height:90vh;overflow:auto;box-shadow:0 30px 80px #0006}
+dialog:not(#ydCart)::backdrop{background:#0b1024b3}
+dialog:not(#ydCart) [data-x]{float:right;border:0;background:#eef0f6;border-radius:20px;padding:6px 14px;cursor:pointer}
+dialog:not(#ydCart) h3{margin:0 0 14px;font-size:1.5rem}
+dialog:not(#ydCart) button[type=submit]{width:100%;margin-top:8px}
+
+#hireBtn{padding:10px 16px!important;font-size:14px}
