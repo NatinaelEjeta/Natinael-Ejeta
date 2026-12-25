@@ -34,3 +34,5 @@ dialog:not(#ydCart) button[type=submit]{width:100%;margin-top:8px}
 #partners a[href*="t.me"],#partners a[href^="mailto:"]{display:none!important}
 
 #partners .container a.btn.btn:not([href^="mailto:"]){display:inline-flex!important;align-items:center;justify-content:center;min-height:56px;padding-top:0;padding-bottom:0}
+
+#partners .container a.btn.btn[href="#register"]{display:none!important}
