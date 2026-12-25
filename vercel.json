@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "yaada-digital.vercel.app" }], "destination": "/yaada.html", "permanent": false },
     { "source": "/", "destination": "/portfolio.html", "permanent": false }
   ],
   "headers": [
