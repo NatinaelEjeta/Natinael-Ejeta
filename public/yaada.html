@@ -258,12 +258,12 @@ footer a:hover{border-bottom-color:var(--orange)}
       <article class="plan">
         <h3>Personal website</h3>
         <div class="price">$300 &ndash; $500</div>
-        <p>Portfolio, CV or personal brand site.</p>
+        <div class="price-etb"><strong>ETB 48,000 &ndash; 80,000</strong></div><p>Portfolio, CV or personal brand site.</p><a class="btn btn-primary order-btn" href="#contact" data-plan="Personal website">Order now</a>
       </article>
       <article class="plan big">
         <h3>Organization website</h3>
         <div class="price">$500 &ndash; $900</div>
-        <p>Business, school, church, NGO or team site.</p>
+        <div class="price-etb"><strong>ETB 80,000 &ndash; 145,000</strong></div><p>Business, school, church, NGO or team site.</p><a class="btn btn-primary order-btn" href="#contact" data-plan="Organization website">Order now</a>
       </article>
     </div>
     <ul class="includes">
@@ -384,7 +384,7 @@ footer a:hover{border-bottom-color:var(--orange)}
       <form class="form" id="contactForm" novalidate>
         <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" /><div class="err" data-err="name"></div></div>
         <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" /><div class="err" data-err="email"></div></div>
-        <div class="field"><label for="cf-msg">What do you need?</label><textarea id="cf-msg" name="message" placeholder="Personal or organization site, number of pages, and when you need it."></textarea><div class="err" data-err="message"></div></div>
+        <div class="field"><label for="cf-plan">Package</label><select id="cf-plan" style="width:100%;padding:12px;font:inherit"><option value="Not sure yet">Not sure yet</option><option>Personal website</option><option>Organization website</option></select></div><div class="field"><label for="cf-pay">Payment method</label><select id="cf-pay" style="width:100%;padding:12px;font:inherit"><option>Telebirr</option><option>Mobile banking</option><option>International (we will arrange)</option></select></div><div class="field"><label for="cf-msg">What do you need?</label><textarea id="cf-msg" name="message" placeholder="Personal or organization site, number of pages, and when you need it."></textarea><div class="err" data-err="message"></div></div>
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
         <button class="btn btn-primary" type="submit">Send message</button>
         <div class="status" id="formStatus" role="status" aria-live="polite"></div>
@@ -440,6 +440,7 @@ footer a:hover{border-bottom-color:var(--orange)}
     io2.observe(steps);
   }else{ $('#steps').classList.add('in'); }
 
+  $$('.order-btn').forEach(function(b){b.addEventListener('click',function(){$('#cf-plan').value=b.getAttribute('data-plan')})});
   /* ---------- contact form ---------- */
   var form=$('#contactForm'), status=$('#formStatus');
   function setErr(k,m){$('[data-err="'+k+'"]').textContent=m||''}
@@ -462,7 +463,7 @@ footer a:hover{border-bottom-color:var(--orange)}
         access_key:'d5f41aea-eb1a-4483-8974-8007d2204348',
         subject:'Yaada Digital enquiry from '+name,
         from_name:'Yaada Digital website',
-        name:name,email:email,message:msg,
+        name:name,email:email,message:msg,package:$('#cf-plan').value,payment:$('#cf-pay').value,
         botcheck:bot?bot.checked:false
       })
     }).then(function(r){return r.json()}).then(function(d){
