@@ -43,3 +43,5 @@ dialog:not(#ydCart) button[type=submit]{width:100%;margin-top:8px}
 #navLinks select{height:36px;align-self:center;padding:0 8px;border:1px solid #cfd3df;border-radius:18px;background:#fff;font:inherit;font-size:14px}
 #nav a[href="#home"]{white-space:nowrap}
 @media(min-width:961px){#navLinks{gap:18px!important;font-size:14px}#navLinks a{font-size:14px}#nav .btn{white-space:nowrap}}
+
+#home .hero-name{animation:none!important;background:linear-gradient(90deg,#0f9d8a,#5b45e0)!important;-webkit-background-clip:text!important;background-clip:text!important}
